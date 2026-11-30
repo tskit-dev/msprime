@@ -516,9 +516,22 @@ class Demography(collections.abc.Mapping):
           is set to the time of this event, **if** the ``default_sampling_time``
           for the ancestral population has not already been set.
 
+        The populations can be specified by name or integer ID. For example,
+        if ``A``, ``B`` and ``anc`` have IDs 0, 1 and 2, respectively, these
+        are equivalent ways of adding the same split:
+
+        .. code-block:: python
+
+            demography.add_population_split(time=10, derived=["A", "B"], ancestral="anc")
+            # Equivalent call using population IDs:
+            demography.add_population_split(time=10, derived=[0, 1], ancestral=2)
+
         :param float time: The time at which this event occurs in generations.
-        :param list(str, int) derived: The derived populations.
-        :param str, int ancestral: The ancestral population.
+        :param derived: A list of derived
+            :ref:`population identifiers <sec_demography_populations_identifiers>`.
+        :type derived: list[str or int]
+        :param ancestral: The ancestral population's name or integer ID.
+        :type ancestral: str or int
         """
         self._check_population_references(list(derived) + [ancestral])
         pop = self[ancestral]
@@ -566,10 +579,14 @@ class Demography(collections.abc.Mapping):
           to 0, and the population is marked as inactive.
 
         :param float time: The time at which this event occurs in generations.
-        :param str, int derived: The derived population.
-        :param list(str, int) ancestral: The ancestral populations.
-        :param list(float) proportions: The proportion of the derived population
+        :param derived: The derived population's name or integer ID.
+        :type derived: str or int
+        :param ancestral: A list of ancestral
+            :ref:`population identifiers <sec_demography_populations_identifiers>`.
+        :type ancestral: list[str or int]
+        :param proportions: The proportion of the derived population
             from each of the ancestral populations at the time of the event.
+        :type proportions: list[float]
         """
         self._check_population_references(list(ancestral) + [derived])
         # Useful feature here might be to support taking n - 1 proportion values
@@ -614,8 +631,13 @@ class Demography(collections.abc.Mapping):
             :ref:`sec_demography_migration` section for more details.
 
         :param float time: The time at which this event occurs in generations.
-        :param str, int source: The population **from** which lineages are moved.
-        :param str, int dest: The population **to** which lineages are moved.
+        :param source: The :ref:`population identifier
+            <sec_demography_populations_identifiers>` of the population **from**
+            which lineages are moved.
+        :type source: str or int
+        :param dest: The name or integer ID of the population **to** which
+            lineages are moved.
+        :type dest: str or int
         :param float proportion: For each lineage in the ``source`` population,
             this is the probability that it moves to the ``dest`` population.
         """
@@ -646,13 +668,16 @@ class Demography(collections.abc.Mapping):
         By default, ``source=None`` and ``dest=None``, which results in all
         non-diagonal elements of the migration matrix being changed to the new
         rate. If ``source`` and ``dest`` are specified, they must refer to valid
-        populations (either integer IDs or string names).
+        :ref:`population identifiers <sec_demography_populations_identifiers>`.
 
         :param float time: The time at which this event occurs in generations.
         :param float rate: The new per-generation migration rate.
-        :param str, int source: The ID of the source population.
-        :param str, int dest: The ID of the destination population.
-        :param int source: The source population ID.
+        :param source: The name or integer ID of the source population,
+            or ``None`` for all source populations.
+        :type source: str or int or None
+        :param dest: The name or integer ID of the destination population,
+            or ``None`` for all destination populations.
+        :type dest: str or int or None
         """
         if source is None:
             source = -1
@@ -743,7 +768,9 @@ class Demography(collections.abc.Mapping):
 
         :param float time: The length of time ago at which this event
             occurred.
-        :param str, int population: The ID of the population affected.
+        :param population: The affected :ref:`population's name or integer ID
+            <sec_demography_populations_identifiers>`.
+        :type population: str or int
         :param float proportion: The probability of each lineage coalescing
             into a single ancestor. Defaults to 1.0.
         """
@@ -770,7 +797,9 @@ class Demography(collections.abc.Mapping):
 
         :param float time: The length of time ago at which this event
             occurred.
-        :param str, int population: The ID of the population affected.
+        :param population: The affected :ref:`population's name or integer ID
+            <sec_demography_populations_identifiers>`.
+        :type population: str or int
         :param float strength: The equivalent amount of time in the standard
             coalescent.
         """
