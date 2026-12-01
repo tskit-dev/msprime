@@ -7788,7 +7788,12 @@ msp_dirac_get_common_ancestor_waiting_time(
 {
     population_t *pop = &self->populations[pop_id];
     unsigned int n = (unsigned int) avl_count(&pop->ancestors[label]);
-    double lambda = gsl_sf_choose(n, 2) + self->model.params.dirac_coalescent.c;
+    double lambda;
+
+    if (n < 2) {
+        return DBL_MAX;
+    }
+    lambda = gsl_sf_choose(n, 2) + self->model.params.dirac_coalescent.c;
 
     return msp_dirac_get_common_ancestor_waiting_time_from_rate(self, pop, lambda);
 }
@@ -7808,6 +7813,9 @@ msp_dirac_common_ancestor_event(msp_t *self, population_id_t pop_id, label_id_t 
 
     ancestors = &self->populations[pop_id].ancestors[label];
     n = avl_count(ancestors);
+    if (n < 2) {
+        return 0;
+    }
     nC2 = gsl_sf_choose(n, 2);
     p = nC2 / (nC2 + self->model.params.dirac_coalescent.c);
 
