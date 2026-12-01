@@ -223,11 +223,16 @@ of {math}`M` is the expected number of migrants moving from population
 {math}`k` to population {math}`j` per generation, divided by the size of
 population {math}`j`. In terms of the coalescent process, {math}`M_{j,k}`
 gives the rate at which an ancestral lineage moves from population
-{math}`j` to population {math}`k`, as one follows it back through time. In
-continuous-time models, when {math}`M_{j,k}` is close to zero, this rate is
-approximately equivalent to the fraction of population {math}`j` that is
-replaced each generation by migrants from population {math}`k`. In
-discrete-time models, the equivalence is exact and each row of {math}`M`
+{math}`j` to population {math}`k`, as one follows it back through time.
+In continuous time, migration along this route has a Poisson clock.
+With a constant rate and no other migration out of {math}`j`, the probability
+of a jump from {math}`j` to {math}`k` within {math}`\Delta t` is
+{math}`1 - \exp(-M_{j,k}\Delta t)`. Over a short interval, the probability
+of a jump along this route is approximately {math}`M_{j,k}\Delta t`,
+even when other routes are possible.
+In discrete-time models, {math}`M_{j,k}` is exactly the probability that a
+lineage in {math}`j` has a parent in {math}`k` one generation back, and hence
+the expected fraction of lineages that make this jump. Each row of {math}`M`
 has the constraint {math}`\sum_{k \neq j} M_{j,k} \leq 1`. This differs
 from the migration matrix one usually uses in population demography: if
 {math}`m_{k,j}` is the proportion of individuals (in the usual sense; not
