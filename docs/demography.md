@@ -226,10 +226,13 @@ gives the rate at which an ancestral lineage moves from population
 {math}`j` to population {math}`k`, as one follows it back through time.
 In continuous time, migration along this route has a Poisson clock.
 With a constant rate and no other migration out of {math}`j`, the probability
-of a jump from {math}`j` to {math}`k` within {math}`\Delta t` is
-{math}`1 - \exp(-M_{j,k}\Delta t)`. Over a short interval, the probability
-of a jump along this route is approximately {math}`M_{j,k}\Delta t`,
-even when other routes are possible.
+of a jump from {math}`j` to {math}`k` over an interval of length
+{math}`\Delta t` is {math}`1 - \exp(-M_{j,k}\Delta t)`.
+With constant rates, even when other routes are possible, the probability
+that the first jump out of {math}`j` occurs within the interval and goes to
+{math}`k` is approximately {math}`M_{j,k}\Delta t` when the total migration
+rate out of {math}`j` multiplied by {math}`\Delta t` is small. Over one
+generation, this requires a small total migration rate out of {math}`j`.
 In discrete-time models, {math}`M_{j,k}` is exactly the probability that a
 lineage in {math}`j` has a parent in {math}`k` one generation back, and hence
 the expected fraction of lineages that make this jump. Each row of {math}`M`
