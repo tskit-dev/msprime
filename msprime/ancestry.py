@@ -1149,8 +1149,12 @@ def sim_ancestry(
         populations that samples are drawn from. If not specified (or None) we
         default to a single population with constant size 1
         (see also the ``population_size`` parameter).
-    :param int ploidy: The number of monoploid genomes per sample individual
-        (Default=2). See the :ref:`sec_ancestry_ploidy` section for usage examples.
+    :param ploidy: The default number of monoploid genomes per sample individual.
+        If omitted or ``None``, 2 is used. A :class:`.SampleSet` with an explicit
+        ploidy overrides it for sampling individuals in that set.
+        See :ref:`sec_ancestry_ploidy` for examples and details on the coalescent
+        time scale.
+    :type ploidy: int or None
     :param float sequence_length: The length of the genome sequence to simulate.
         See the :ref:`sec_ancestry_sequence_length` section for usage examples
         for this parameter and how it interacts with other parameters.
