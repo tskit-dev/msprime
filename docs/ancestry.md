@@ -532,7 +532,10 @@ assert 1 < ts.num_trees < 5
 In a constant-size diploid population under the standard coalescent, the
 population-scaled recombination rate per unit of sequence is {math}`4N_e r`,
 where {math}`N_e` is ``population_size`` and {math}`r` is the recombination rate
-per unit of sequence per generation. At the same per-generation rate,
+per unit of sequence per generation. For a sequence of length {math}`L` and
+a uniform rate, the scaled rate across the sequence is {math}`4N_e rL`.
+See {ref}`sec_ancestry_ploidy_coalescent_time_scales` for the effect of ploidy
+on the coalescent timescale. At the same per-generation rate,
 larger populations tend to have deeper genealogies, so there is more time
 for recombination. This can increase the number of trees and the work needed
 for the simulation. The counts vary between replicates.
