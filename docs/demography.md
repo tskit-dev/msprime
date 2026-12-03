@@ -431,6 +431,15 @@ for pop in ts.populations():
     print(pop.id, "\t", pop.metadata["emoji"], pop.metadata["name"])
 ```
 
+The population table uses a JSON metadata schema for each row. The schema
+requires a string `name` and a `description`, which may be a string or
+`null`. It allows additional properties, such as `emoji` in the example
+above. You can inspect the schema on the simulation output:
+
+```{code-cell}
+print(ts.tables.populations.metadata_schema.schema)
+```
+
 (sec_demography_populations_life_cycle)=
 
 #### Life cycle
