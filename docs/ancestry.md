@@ -529,6 +529,25 @@ created by recombination events.
 assert 1 < ts.num_trees < 5
 ```
 
+In a constant-size diploid population under the standard coalescent, the
+population-scaled recombination rate per unit of sequence is {math}`4N_e r`,
+where {math}`N_e` is ``population_size`` and {math}`r` is the recombination rate
+per unit of sequence per generation. For a sequence of length {math}`L` and
+a uniform rate, the scaled rate across the sequence is {math}`4N_e rL`.
+See {ref}`sec_ancestry_ploidy_coalescent_time_scales` for the effect of ploidy
+on the coalescent timescale. At the same per-generation rate,
+larger populations tend to have deeper genealogies, so there is more time
+for recombination. This can increase the number of trees and the work needed
+for the simulation. The counts vary between replicates.
+
+```{code-cell}
+for size in (100, 1000):
+    ts_recomb = msprime.sim_ancestry(
+        6, population_size=size, sequence_length=10000,
+        recombination_rate=1e-5, random_seed=13)
+    print(size, ts_recomb.num_trees)
+```
+
 We can also provide a {class}`.RateMap` argument to ``recombination_rate``:
 
 ```{code-cell}
