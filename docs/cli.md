@@ -12,6 +12,9 @@ flows. However, there is a substantial overhead involved in translating data
 from `msprime`'s native history file into legacy formats like `ms`, and so new code
 should use the Python API where possible.
 
+See {ref}`sec_citation` for guidance on citing msprime and the `mspms`
+interface.
+
 (sec_msp)=
 
 ## msp

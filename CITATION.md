@@ -17,8 +17,17 @@ marking the 1.0 release:
 > *Efficient ancestry and mutation simulation with msprime 1.0*,
 > Genetics, Volume 220, Issue 3. http://doi.org/10.1093/genetics/iyab229
 
-You may also wish to cite the original
-[2016 PLOS Computational Biology paper](<http://dx.doi.org/10.1371/journal.pcbi.1004842>):
+For simulations run through the Python API, cite both msprime and tskit,
+and report the versions you used. For example:
+
+> We simulated ancestry using msprime 1.x.x (Baumdicker et al., 2022)
+> with tskit 1.x.x (Jeffery et al., 2026).
+
+See [Citing tskit](https://tskit.dev/tskit/docs/stable/citation.html) for the
+reference and BibTeX for the [tskit 1.0 paper](https://doi.org/10.1038/s41592-026-03325-1).
+
+If you use the `mspms` interface, please also cite the original
+[2016 PLOS Computational Biology paper](https://doi.org/10.1371/journal.pcbi.1004842):
 
 > Jerome Kelleher, Alison M Etheridge and Gilean McVean (2016),
 > *Efficient Coalescent Simulation and Genealogical Analysis for Large Sample Sizes*,
@@ -37,6 +46,18 @@ If you use the FixedPedigree model, please cite the
 
 > Luke Anderson-Trocmé et al. (2023),  *On the genes, genealogies, and geographies of Quebec*,
 > Science 380.6647 (2023): 849-855. https://doi.org/10.1126/science.add5300
+
+If you use the SMC(k) model, please also cite the
+[2026 bioRxiv preprint](https://doi.org/10.64898/2026.09.01.748538):
+
+> Hossameldin Loay, Gertjan Bisschop, Derek Setter, Abdelmajid Omarjee,
+> Jerome Kelleher and Konrad Lohse (2026),
+> *Tuning the SMC: efficient simulation and the structure of ARGs*.
+
+If you use Demes to specify demographic models, please also cite the
+[2022 Genetics paper](https://doi.org/10.1093/genetics/iyac131):
+
+> Graham Gower et al. (2022), *Demes: a standard format for demographic models*.
 
 Bibtex records:
 
