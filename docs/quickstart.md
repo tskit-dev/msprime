@@ -23,6 +23,19 @@ See the {ref}`sec_installation` page for instructions on installing
 {program}`msprime` (short version: ``pip install msprime`` or
 ``conda install -c conda-forge msprime`` will work for most users).
 
+## Prerequisites
+
+To run the examples on this page, install msprime in your Python environment.
+The examples use basic Python syntax such as imports, variables, and function
+calls. You can run them in a Python session or Jupyter notebook. The first
+example uses IPython to display an SVG; IPython is available in a Python
+Jupyter notebook.
+
+If you are familiar with Hudson's `ms` command-line program, see the
+{ref}`sec_mspms` documentation. For examples of calling msprime from R
+through reticulate, see the [tskit and msprime in R
+tutorial](https://tskit.dev/tutorials/tskitr.html).
+
 (sec_quickstart_ancestry)=
 
 ## Ancestry
