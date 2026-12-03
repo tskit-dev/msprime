@@ -3295,7 +3295,13 @@ verify_simulation_replicates(int model)
     mutgen_print_state(&mutgen, _devnull);
 
     for (j = 0; j < num_replicates; j++) {
-        set_simulation_model(&msp, model);
+        if (model == MSP_MODEL_BETA) {
+            /* Use a shorter coalescent timescale for the migration test. */
+            ret = msp_set_simulation_model_beta(&msp, 1.8, 0.5);
+            CU_ASSERT_EQUAL_FATAL(ret, 0);
+        } else {
+            set_simulation_model(&msp, model);
+        }
         ret = msp_run(&msp, DBL_MAX, SIZE_MAX);
         CU_ASSERT_EQUAL(ret, 0);
         msp_verify(&msp, 0);
@@ -3355,18 +3361,13 @@ test_simulation_replicates_dtwf(void)
 static void
 test_simulation_replicates_dirac(void)
 {
-    /* FIXME commenting this out for now as it provokes a bug. See
-     * https://github.com/tskit-dev/msprime/issues/2380 for details.
-     */
-    /* verify_simulation_replicates(MSP_MODEL_DIRAC); */
+    verify_simulation_replicates(MSP_MODEL_DIRAC);
 }
 
 static void
 test_simulation_replicates_beta(void)
 {
-    /* Also commenting this one out as it's terribly slow. Also fix this
-     * while fixing the DIRAC bug above. */
-    /* verify_simulation_replicates(MSP_MODEL_BETA); */
+    verify_simulation_replicates(MSP_MODEL_BETA);
 }
 
 static void
