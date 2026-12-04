@@ -23,6 +23,22 @@ See the {ref}`sec_installation` page for instructions on installing
 {program}`msprime` (short version: ``pip install msprime`` or
 ``conda install -c conda-forge msprime`` will work for most users).
 
+(sec_quickstart_prerequisites)=
+
+## Prerequisites
+
+To run the examples on this page, install msprime in your Python environment.
+The examples use basic Python syntax such as imports, variables, and function
+calls. You can run them in a Python session or Jupyter notebook. The
+visualization examples use IPython to display SVG output; IPython is
+available in a Python Jupyter notebook.
+
+From the command line, you can simulate ancestry and mutations with
+{ref}`msp <sec_msp>`. If you are familiar with Hudson's `ms` command,
+see {ref}`mspms <sec_mspms>`. For examples of calling msprime from R
+through reticulate, see the [tskit and msprime in R
+tutorial](https://tskit.dev/tutorials/tskitr.html).
+
 (sec_quickstart_ancestry)=
 
 ## Ancestry
