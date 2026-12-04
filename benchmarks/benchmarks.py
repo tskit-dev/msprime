@@ -35,6 +35,29 @@ except TypeError:
 import msprime
 
 
+class Mutations:
+    params = (
+        [1_000, 30_000, 1_000_000],
+        ["binary", "jc69", "blosum62", "infinite_alleles", "slim", "smm"],
+    )
+    param_names = ["sequence_length", "model"]
+
+    def setup(self, sequence_length, model):
+        self.model = msprime.SMM() if model == "smm" else model
+        self.ts = msprime.sim_ancestry(
+            samples=64,
+            population_size=200,
+            sequence_length=sequence_length,
+            recombination_rate=1e-5,
+            random_seed=17,
+        )
+
+    def time_sim_mutations(self, sequence_length, model):
+        # Construct a fresh SLiM model each time so mutation IDs start at zero.
+        mutation_model = msprime.SLiMv6MutationModel() if model == "slim" else self.model
+        msprime.sim_mutations(self.ts, rate=1e-5, model=mutation_model, random_seed=19)
+
+
 class LargeSimulationBenchmark:
     # ASV is designed to accurately time functions that execute in a fraction
     # of a second. But, we're interested in profiling large simulations that
