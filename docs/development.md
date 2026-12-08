@@ -55,7 +55,7 @@ on the documentation because it requires a locally built version of the
 ### Python requirements
 
 The packages needed for development are specified as dependency groups in
-``python/pyproject.toml``. Install them along with the low-level C extension using:
+``pyproject.toml``. Install them along with the low-level C extension using:
 
 ```
 $ uv sync
@@ -163,10 +163,10 @@ run automatically via [prek](https://prek.j178.dev) on each commit.
 
 ### Tests
 
-Tests are in the `python/tests` directory and run with
-[pytest](<https://docs.pytest.org/en/stable/>). Core simulation and basic tests
-are in `python/tests/test_highlevel.py`; more focused tests are in smaller files
-(e.g., `test_demography.py`). Run the suite with:
+Tests are in the `tests` directory and run with
+[pytest](<https://docs.pytest.org/en/stable/>). They are split into files by
+functionality (e.g., `test_ancestry.py` and `test_demography.py`). Run the
+suite with:
 
 ```
 $ uv run pytest
@@ -178,10 +178,11 @@ All new code must have high test coverage, tracked by
 ### Interfacing with low-level module
 
 Much of the high-level Python code only exists to provide a simpler interface to
-the low-level `_msprime` module. As such, many objects (such as `RecombinationMap`)
-are really just a shallow layer on top of the corresponding low-level object.
-The convention here is to keep a reference to the low-level object via
-a private instance variable such as `self._ll_recombination_map`.
+the low-level `_msprime` module. High-level objects (such as `RateMap`) are
+converted into the simple values that the low-level module accepts when a
+simulation is set up, usually by an `asdict` method. The convention here is to
+prefix local variables holding these low-level values with `ll_`, such as
+`ll_recomb_map`.
 
 ## C Library
 
@@ -194,10 +195,11 @@ considerably over time, and are deliberately undocumented.
 ### Toolchain
 
 To compile and develop the C code, a few extra development libraries are needed.
-[Libconfig](http://www.hyperrealm.com/libconfig/) is used for the development CLI
-and [CUnit](http://cunit.sourceforge.net) for unit tests. We use the
-[meson](https://mesonbuild.com) build system in conjunction with [ninja-build](http://ninja-build.org) to compile the unit tests and
-development CLI. On Debian/Ubuntu, these can be installed using
+[CUnit](http://cunit.sourceforge.net) is used for unit tests, and the build
+also requires [libconfig](http://www.hyperrealm.com/libconfig/). We use the
+[meson](https://mesonbuild.com) build system in conjunction with
+[ninja-build](http://ninja-build.org) to compile the unit tests.
+On Debian/Ubuntu, these can be installed using
 
 ```{code-block} bash
 
@@ -246,66 +248,6 @@ The [mesonic](http://www.vim.org/scripts/script.php?script_id=5378) plugin for v
 simplifies this process and allows code to be compiled seamlessly within the
 editor.
 
-### Development CLI
-
-When developing the C code, it is usually best to use the development CLI to invoke
-the code. This is much simpler than going through the Python interface, and allows
-tools such as [valgrind](<http://valgrind.org>) to be used directly. For example,
-when developing new simulation functionality, you should get the basic work done
-using the CLI and only move over to the Python API once you are reasonably sure
-that the code works properly.
-
-The development CLI is written using [libconfig](http://www.hyperrealm.com/libconfig/) to parse the simulation parameters
-file, and [argtable3](https://github.com/argtable/argtable3) to parse the
-command line arguments. The `argtable3` code is included in the source (but
-not used in the distributed binaries, since this is strictly a development
-tool). The source code is in `dev-tools/dev-cli.c`.
-
-After building, the CLI is run as follows:
-
-```{code-block} bash
-
-$ ./build/dev-cli <command> <arguments>
-
-```
-
-Running the `dev-cli` program without arguments will print out a summary of the
-options.
-
-<!---
-warning
-
-The development CLI is a tool used to develop the msprime API, and not a
-polished artefact intended for users. There is quite a lot of code left
-over from earlier debugging which might not make immediate sense. Some
-commands may not work as expected, or indeed at all. Please feel free to
-tidy it up if you would like to improve it!
--->
-
-The most important command for simulator development is `simulate`,
-which takes a configuration file as a parameter and writes the resulting
-simulation to an output file in the native `.trees` format. For example,
-
-```{code-block} bash
-
-$ ./build/dev-cli simulate dev-tools/example.cfg -o out.trees
-
-```
-
-The development configuration file describes the simulation that we want to
-run, and uses the
-[libconfig syntax](<http://www.hyperrealm.com/libconfig/libconfig_manual.html#Configuration-Files>).
-An example is given in the file `dev-tools/example.cfg` which should have sufficient documentation
-to be self-explanatory.
-
-<!---
-warning
-
-It is important to note that all values in the low-level C code are in
-scaled coalescent units. The high-level Python API defines values in units
-of generations, but for the C code all time is measured in coalescent units.
--->
-
 (sec_development_c_unit_tests)=
 
 ### Unit Tests
@@ -316,12 +258,12 @@ low-level APIs work correctly over a variety of inputs, and particularly, that
 the tests don't result in leaked memory or illegal memory accesses. The tests should be
 periodically run under valgrind to make sure of this.
 
-Tests are defined in the `tests` directory, roughly split into suites
+Tests are defined in the `lib/tests` directory, roughly split into suites
 defined in different files. For example, the tests associated with Fenwick
-trees are defined in the `tests/tests_fenwick.c` file. To run all the
-tests in this suite, use run using `./build/test_fenwick`.
-To run a specific test in a particular suite, provide the name of the
-test name as a command line argument, e.g.:
+trees are defined in the `lib/tests/test_fenwick.c` file. To run all the
+tests in this suite, run `./build/test_fenwick`.
+To run a specific test in a particular suite, provide the test name
+as a command line argument, e.g.:
 
 ```{code-block} bash
 
@@ -385,13 +327,9 @@ and use `self` to refer to the current instance.
 Most objects also provide a `print_state` method, which is useful for
 debugging.
 
-```{eval-rst}
-.. todo:: Change to intersphinx mapping for this link.
-```
-
 Please see the documentation for the
-[tskit C API](https://tskit.readthedocs.io/en/stable/c-api.html#sec-c-api-overview-structure)
-for more details on the how APIs are structured.
+{ref}`tskit C API <tskit:sec_c_api_overview_structure>`
+for more details on how the APIs are structured.
 
 ### Error handling
 
@@ -434,19 +372,18 @@ failure scenarios. The following pattern is used throughout for this purpose:
     }
     // rest of function
 out:
-    if (x != NULL) {
-        free(x);
-    }
+    msp_safe_free(x);
     return ret;
 
 ```
 
+The `msp_safe_free` macro frees the pointer only if it is not `NULL`.
 It is vital here that `x` is initialised to `NULL` so that we are guaranteed
 correct behaviour in all cases. For this reason, the convention is to declare all
 pointer variables on a single line and to initialise them to `NULL` as part
 of the declaration.
 
-Error codes are defined in `err.h`, and these can be translated into a
+Error codes are defined in `util.h`, and these can be translated into a
 message using `msp_strerror(err)`.
 
 ### Running valgrind
@@ -467,7 +404,7 @@ memory accesses that have been overlooked.
 ## Python C Interface
 
 The Python C interface is written using the
-[Python C API](<https://docs.python.org/3.6/c-api/>) and the code is in the
+[Python C API](<https://docs.python.org/3/c-api/>) and the code is in the
 `msprime/_msprimemodule.c` file. When compiled, this produces the
 `msprime._msprime` module,
 which is imported by the high-level module. The low-level Python module is
