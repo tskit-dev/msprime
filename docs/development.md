@@ -7,6 +7,11 @@ following. If you think there is anything missing,
 please open an [issue](<http://github.com/tskit-dev/msprime/issues>) or
 [pull request](<http://github.com/tskit-dev/msprime/pulls>) on GitHub!
 
+If you are using an LLM or coding agent to help with your contribution,
+please read the
+[AI-assisted contributions](https://github.com/tskit-dev/msprime/blob/main/CONTRIBUTING.md#ai-assisted-contributions)
+policy first.
+
 (sec_development_quickstart)=
 
 ## Quickstart
